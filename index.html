@@ -79,17 +79,18 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 .menu a{position:relative}.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}.menu a:hover::after{transform:scaleX(1)}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;background:#9a9a9a;flex:none}.dot.open{background:#1F9D55}
-[data-intro-lines] .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}[data-intro-lines] .ln>span{display:inline-block}
+[data-intro-lines] .ln{display:block;overflow:hidden;padding:.22em .04em .12em 0;margin:-.22em -.04em -.12em 0}[data-intro-lines] .ln>span{display:inline-block}
 .m [data-intro]{opacity:0}.m [data-intro-lines] .ln>span{transform:translateY(112%)}.m [data-unveil]{clip-path:inset(100% 0 0 0)}
-[data-words] .w{transition:opacity .4s}.js [data-words] .w{opacity:.22}.js [data-words] .w.on{opacity:1}
+[data-words] .w{transition:opacity .4s}.js [data-words] .w{opacity:.38}.js [data-words] .w.on{opacity:1}
 .hours table{width:100%;border-collapse:collapse}.hours td{padding:13px 0;border-bottom:1px solid var(--rule)}
 .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}.hours tr.today td{font-weight:800;color:var(--today,var(--primary))}
 .map{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--map-bg,#ddd)}.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph{background:rgba(255,214,0,.28);outline:1px dashed currentColor;outline-offset:1px;padding:0 .25em;border-radius:3px;font-style:normal}
 footer{padding:28px 0 36px;font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .callbar{display:none}
+.ar{display:inline-block;width:.72em;height:.72em;flex:none;background:currentColor;-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M2 10 10 2M3.5 2H10v6.5'/%3E%3C/svg%3E")}
 @media (max-width:1024px){.menu{display:none}}
-@media (max-width:640px){.nav .status{display:none}.callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;border-radius:999px;background:var(--callbar,#111);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}.callbar a{flex:1;min-height:46px;border-radius:999px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}.callbar .c1{background:var(--callbar-1,var(--primary));color:var(--callbar-1-ink,#fff)}footer{padding-bottom:100px}}
+@media (max-width:640px){.hours td:last-child{white-space:nowrap}.actions .btn,.vbtns .btn{padding:0 14px;font-size:15px}.actions,.vbtns{gap:10px}.nav .status{display:none}.callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;border-radius:var(--cb-r,999px);background:var(--callbar,#111);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}.callbar a{flex:1;min-height:46px;border-radius:calc(var(--cb-r,999px) - 5px);display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px}.callbar .c1{background:var(--callbar-1,var(--primary));color:var(--callbar-1-ink,#fff)}footer{padding-bottom:100px}}
 @media (prefers-reduced-motion:reduce){html:not(.force-motion) *{animation:none!important;transition:none!important}}
 
 
@@ -113,24 +114,32 @@ section{position:relative}.ph{white-space:nowrap}.pad{padding:clamp(72px,9vw,124
 @media (max-width:900px){.two,.visit .g{grid-template-columns:1fr}}
 @media (max-width:640px){.nav .wrap{height:64px;gap:12px}footer{padding-bottom:110px!important}}
 
-:root{--wood:#3A1D0F;--wood2:#6E3A1B;--tile:#2E74B5;--sky:#9CCBF0;--red:#C5281C;--bg:#fff;--ink:#1D120B;--rule:#D9D2CD;--primary:#C5281C;--today:#C5281C;--nav-bg:#fff;
---disp:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Bricolage Grotesque",system-ui,sans-serif;--dw:800;--dls:-.035em;--radius-btn:10px;--callbar:#3A1D0F}
+:root{--wood:#3A1D0F;--tile:#2B6CA9;--sky:#9CCBF0;--red:#C5281C;--bg:#fff;--ink:#1D120B;--rule:#D9D2CD;--primary:#C5281C;--today:#C5281C;--nav-bg:#fff;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Bricolage Grotesque",system-ui,sans-serif;--dw:800;--dls:-.035em;--radius-btn:10px;--callbar:#3A1D0F;--cb-r:14px}
 .brand{font:800 24px/1 var(--disp);letter-spacing:-.03em}
-.tri{height:clamp(72px,9vw,132px);--s:clamp(72px,9vw,132px);background:linear-gradient(135deg,var(--tile) 50%,#fff 50.4%) 0 0/var(--s) var(--s)}
-.hero .in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,60px);align-items:end;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(32px,4vw,56px)}
-.hero h1{font:800 clamp(66px,12.6vw,200px)/.82 var(--disp);letter-spacing:-.06em}
-.hero p{font-size:21px;margin:26px 0;max-width:36ch}
-.hero .ph-img{aspect-ratio:4/5;border-radius:14px}
-.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:#9C1D13}.btn-l{border:1.5px solid var(--ink)}.btn-l:hover{background:var(--ink);color:#fff}.btn-w{background:#fff;color:var(--wood)}.btn-w:hover{background:var(--sky)}
-.nome{background:var(--wood);color:#fff}
-.nome .big{font:700 clamp(30px,4.2vw,60px)/1.14 var(--disp);letter-spacing:-.025em;max-width:24ch;margin-top:22px}
-.nome svg{width:100%;height:auto;margin-top:48px;display:block}.nome svg path{fill:none;stroke:var(--sky);stroke-width:4}.nome svg circle{fill:var(--red);stroke:#fff;stroke-width:3}.nome svg text{font:700 24px var(--disp);fill:#fff}
-.gen{display:flex;flex-wrap:wrap;gap:.06em .34em;list-style:none;font:800 clamp(44px,8.2vw,128px)/.98 var(--disp);letter-spacing:-.05em;margin-top:28px}
-.gen li{transition:color .3s}.gen li:nth-child(3n+2){color:var(--tile)}.gen li:nth-child(4n+3){color:var(--wood2)}.gen li:hover{color:var(--red)}
-.loja .ph-img{aspect-ratio:4/3;border-radius:14px}
-.loja dl div{padding:18px 0;border-bottom:1px solid var(--rule)}.loja dt{font:700 24px/1.2 var(--disp)}
-.visit .map{border-radius:14px}
-@media (max-width:900px){.hero .in{grid-template-columns:1fr}.hero .ph-img{aspect-ratio:4/3}.nome svg text{font-size:40px}}
+.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:#9C1D13}.btn-l{border:1.5px solid currentColor}.btn-l:hover{background:var(--ink);color:#fff}
+/* hero: name, crates of records, and the shop's tiled wall underneath */
+.hero .in{padding-top:clamp(20px,3vw,44px)}
+.hero h1{font:800 clamp(56px,13vw,166px)/.84 var(--disp);letter-spacing:-.04em;margin-left:-.04em}
+@media (min-width:641px){.hero h1{white-space:nowrap}.hero h1 .ln{display:inline-block;vertical-align:top}.hero h1 .ln+.ln{margin-left:.2em}}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-top:clamp(18px,2.4vw,34px)}.hero .row p{font-size:clamp(19px,1.6vw,23px);max-width:34ch;line-height:1.4}
+.wall{position:relative;margin-top:clamp(28px,3.4vw,52px);height:clamp(280px,calc(100svh - 392px - 8.34vw),620px);overflow:hidden;background:var(--wood)}.wall>img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.tiles{display:grid;grid-template-columns:repeat(var(--n,12),1fr);background:#fff}.tiles i{aspect-ratio:1;background:var(--tile);clip-path:polygon(0 0,100% 0,0 100%)}
+.tiles i.b{clip-path:polygon(100% 0,100% 100%,0 100%)}
+/* o nome */
+.nome{background:var(--wood);color:#fff}.nome h2{font:700 22px/1.2 var(--disp);color:var(--sky)}
+.nome .big{font:700 clamp(29px,4.6vw,68px)/1.1 var(--disp);letter-spacing:-.03em;max-width:23ch;margin-top:18px;text-wrap:pretty}
+.nome svg{width:100%;height:auto;margin-top:clamp(28px,4vw,56px);display:block;overflow:visible}.nome svg path{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round}.nome svg circle{fill:var(--red);stroke:#fff;stroke-width:3}.nome svg text{font:700 24px var(--disp);fill:#fff}
+/* géneros */
+.gens{background:var(--tile);color:#fff}
+.gen{display:flex;flex-wrap:wrap;gap:0 .3em;list-style:none;font:800 clamp(46px,10.2vw,164px)/.98 var(--disp);letter-spacing:-.035em;margin-top:18px;margin-left:-.04em}
+.gens h2{font:700 22px/1.2 var(--disp);color:#fff}
+.gen li{transition:color .25s}.gen li:nth-child(even){color:#BFE0FA}.gen li:hover{color:var(--wood)}
+/* a loja + horário */
+.loja .two{align-items:center}.loja .ph-img{aspect-ratio:4/3;border-radius:12px}.loja p{font-size:21px;line-height:1.5;margin-top:20px;max-width:38ch}
+.visit{padding-top:0}@media (min-width:901px){.visit .g{grid-template-rows:auto auto 1fr;row-gap:26px}.visit .g>.reveal:last-child{display:contents}.visit address{grid-column:1}.visit .g .actions{grid-column:1;margin:0;align-self:start;grid-row:3}.visit address{grid-row:2}.visit .map{grid-column:2;grid-row:1/4;aspect-ratio:auto;min-height:440px}}.visit .hours{font-size:19px}.visit .map{border-radius:12px}
+@media (max-width:900px){.nome svg text{font-size:50px}.nome svg path{stroke-width:7}.nome svg circle{r:17px}}
+@media (max-width:640px){.tiles{--n:6}.tiles i:nth-child(n+7):not(.k){display:none}.hero h1{font-size:22vw}.hero h1 .ln+.ln{margin-top:-.3em}.wall{height:78vw}}
 
 
 /* ===== perf (60fps): no live backdrop blur on sticky/fixed bars; only transform/opacity animate ===== */
@@ -141,21 +150,20 @@ section{position:relative}.ph{white-space:nowrap}.pad{padding:clamp(72px,9vw,124
 <a class="skip" href="#main">Saltar para o conteúdo</a>
 <header class="nav" data-nav><div class="wrap"><a href="#top" class="brand">Tabatô Records</a><nav class="menu" aria-label="Secções"><a href="#nome">O nome</a><a href="#generos">Géneros</a><a href="#visitar">Horário e morada</a></nav><div class="right"><span class="status"><span class="dot" data-status-dot></span><span data-status></span></span></div></div></header>
 <main id="main"><div id="top"></div>
-<section class="hero"><div class="wrap in"><div><h1 data-intro-lines aria-label="Tabatô Records"><span class="ln"><span>Tabatô</span></span><span class="ln"><span>Records</span></span></h1>
-<p data-intro>Discos raros e clássicos em Arroios, com a música africana no centro da loja.</p><div class="actions" data-intro><a class="btn btn-r" href="#visitar">Visitar a loja</a><a class="btn btn-l" href="https://www.discogs.com/seller/TabatoRecords/profile" target="_blank" rel="noopener">Ver no Discogs ↗</a></div></div>
-<div class="ph-img" data-unveil style="--unveil-r:14px"><img width="800" height="1000" src="https://images.unsplash.com/photo-1569823035625-1af6550f37d4?auto=format&fit=crop&w=800&h=1000&q=75" alt="Discos de vinil em caixas de madeira" fetchpriority="high"></div></div><div class="tri" aria-hidden="true"></div></section>
-<section class="nome pad" id="nome"><div class="wrap"><h2 class="eyebrow">O nome</h2><p class="big" data-words>Tabatô é uma aldeia perto de Bafatá, na Guiné-Bissau, onde a música mandinga passa de geração em geração há séculos.</p>
-<svg viewBox="0 0 1100 190" role="img" aria-label="Uma linha liga Tabatô, na Guiné-Bissau, à Rua de Arroios, em Lisboa"><path data-draw d="M20 150 C 260 20 420 170 600 90 S 960 20 1080 60"/><circle cx="20" cy="150" r="11"/><circle cx="1080" cy="60" r="11"/><text x="46" y="180">Tabatô</text><text x="1080" y="112" text-anchor="end">Rua de Arroios</text></svg></div></section>
-<section class="pad" id="generos"><div class="wrap"><h2 class="h2 reveal" style="font-size:clamp(28px,3vw,40px)">Géneros</h2><ul class="gen reveal"><li>Luso</li><li>Afro</li><li>Tropical</li><li>Brasil</li><li>Latin</li><li>Reggae</li><li>Jazz</li><li>Funk</li><li>Disco</li><li>Psych</li><li>Electronic</li></ul></div></section>
-<section class="loja pad" style="padding-top:0"><div class="wrap two"><div class="ph-img reveal"><img width="1000" height="750" src="https://images.unsplash.com/photo-1543940610-e7e6c111ea10?auto=format&fit=crop&w=1000&h=750&q=75" alt="Gira-discos com auscultadores pousados em cima" loading="lazy" decoding="async"></div><div class="reveal"><h2 class="h2">A loja</h2><dl style="margin-top:18px"><div><dt>Curadoria</dt><dd>Os discos são escolhidos por Selecta Orka, DJ e a pessoa à frente da loja.</dd></div><div><dt>Novidades</dt><dd>Entram discos novos ao longo da semana. As escavações do dia aparecem no Instagram.</dd></div><div><dt>À distância</dt><dd>Parte do catálogo está à venda no Discogs.</dd></div></dl></div></div></section>
-<div class="tri" aria-hidden="true"></div>
+<section class="hero"><div class="wrap in"><h1 data-intro-lines aria-label="Tabatô Records"><span class="ln"><span>Tabatô</span></span><span class="ln"><span>Records</span></span></h1>
+<div class="row" data-intro><p>Discos raros e clássicos em Arroios, com a música africana no centro da loja.</p><div class="actions"><a class="btn btn-r" href="#visitar">Visitar a loja</a><a class="btn btn-l" href="https://www.discogs.com/seller/TabatoRecords/profile" target="_blank" rel="noopener">Ver no Discogs <i class=ar></i></a></div></div></div>
+<div class="wall"><img width="2000" height="1000" src="https://images.unsplash.com/photo-1569823035625-1af6550f37d4?auto=format&fit=crop&w=2000&h=1000&q=75" alt="Discos de vinil em caixas de madeira" fetchpriority="high"></div><div class="tiles" aria-hidden="true" data-tiles><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<section class="nome pad" id="nome"><div class="wrap"><h2>O nome</h2><p class="big">Tabatô é uma aldeia perto de Bafatá, na Guiné-Bissau, onde a música mandinga passa de geração em geração há séculos.</p>
+<svg viewBox="0 0 1100 190" role="img" aria-label="Uma linha liga Tabatô, na Guiné-Bissau, à Rua de Arroios, em Lisboa"><path data-way pathLength="1" d="M20 150 C 260 20 420 170 600 90 S 960 20 1080 60"/><g><circle cx="20" cy="150" r="11"/><text x="46" y="180">Tabatô</text></g><g data-end><circle cx="1080" cy="60" r="11"/><text x="1080" y="112" text-anchor="end">Rua de Arroios</text></g></svg></div></section>
+<section class="gens pad" id="generos"><div class="wrap"><h2>Géneros</h2><ul class="gen"><li>Luso</li><li>Afro</li><li>Tropical</li><li>Brasil</li><li>Latin</li><li>Reggae</li><li>Jazz</li><li>Funk</li><li>Disco</li><li>Psych</li><li>Electronic</li></ul></div></section>
+<section class="loja pad"><div class="wrap two"><div class="ph-img reveal"><img width="1200" height="900" src="https://images.unsplash.com/photo-1785061383893-d96490db4089?auto=format&fit=crop&w=1200&h=900&q=75" alt="Mão a folhear discos de vinil numa caixa" loading="lazy" decoding="async"></div><div><h2 class="h2">A loja</h2><p>Os discos são escolhidos por Selecta Orka, DJ e a pessoa à frente da loja. Entram discos novos ao longo da semana, com as escavações do dia no Instagram, e parte do catálogo está à venda no Discogs.</p></div></div></section>
 <section class="visit pad " id="visitar"><div class="wrap"><h2 class="h2 reveal">Horário e morada</h2>
-<div class="g"><div class="hours reveal"><div class="now"><span class="dot" data-status-dot></span><span data-status></span></div><table><tr data-days="1,2,3,4,5,6"><td><span>Segunda a sábado</span></td><td>10:30 – 19:30</td></tr><tr data-days="0"><td><span>Domingo</span></td><td><span>Encerrado</span></td></tr></table></div><div class="reveal"><address><b>Rua de Arroios, 11B</b>1150-016 Lisboa · Arroios</address><div class="actions"><a class="btn btn-r" href="tel:+351961626144">Ligar 961 626 144</a><a class="btn btn-l" href="https://www.instagram.com/tabatorecords/" target="_blank" rel="noopener">Instagram ↗</a></div><div class="map"><iframe title="Mapa: Tabatô Records" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Tabat%C3%B4%20Records%2C%20Rua%20de%20Arroios%2011B%2C%20Lisboa&amp;output=embed"></iframe></div></div></div></div></section>
+<div class="g"><div class="hours reveal"><div class="now"><span class="dot" data-status-dot></span><span data-status></span></div><table><tr data-days="1,2,3,4,5,6"><td><span>Segunda a sábado</span></td><td>10:30 – 19:30</td></tr><tr data-days="0"><td><span>Domingo</span></td><td><span>Encerrado</span></td></tr></table></div><div class="reveal"><address><b>Rua de Arroios, 11B</b>1150-016 Lisboa · Arroios</address><div class="actions"><a class="btn btn-r" href="tel:+351961626144">Ligar 961 626 144</a><a class="btn btn-l" href="https://www.instagram.com/tabatorecords/" target="_blank" rel="noopener">Instagram <i class=ar></i></a></div><div class="map"><iframe title="Mapa: Tabatô Records" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Tabat%C3%B4%20Records%2C%20Rua%20de%20Arroios%2011B%2C%20Lisboa&amp;output=embed"></iframe></div></div></div></div></section>
 </main><footer><div class="wrap"><span>© 2026 Tabatô Records · Rua de Arroios 11B, Lisboa</span><span>Protótipo: fotografias ilustrativas</span></div></footer>
 <div class="callbar"><a class="c1" href="tel:+351961626144">Ligar</a><a href="#visitar">Horário</a></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="motion.js?v=6"></script>
+<script src="motion.js?v=7"></script>
 
 <script>
 // Open-now status, Lisbon time. HRS[day] = list of [open, close]; a close <= open means after midnight.
@@ -179,6 +187,14 @@ section{position:relative}.ph{white-space:nowrap}.pad{padding:clamp(72px,9vw,124
   };
   paint(); setInterval(paint, 60000);
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(paint)));
+})();
+
+(() => { if (!window.MOTION) return;
+  // Signature: the tiles are laid along the wall, one after the other, once
+  gsap.from('[data-tiles] i', { opacity: 0, duration: .25, stagger: .06, ease: 'none', scrollTrigger: { trigger: '[data-tiles]', start: 'top 92%', once: true } });
+  gsap.fromTo('.wall>img', { scale: 1.05 }, { scale: 1, duration: 1.8, ease: 'power2.out' });
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '.nome svg', start: 'top 96%', once: true } });
+  tl.fromTo('[data-way]', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }).fromTo('[data-end]', { opacity: 0 }, { opacity: 1, duration: .3 }, 1.35);
 })();
 </script>
 </body>
